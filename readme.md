@@ -1,6 +1,6 @@
-# Financy
+# Vaulta
 
-**Financy** é uma aplicação web de **controle financeiro pessoal** que permite registrar, organizar e analisar receitas e despesas.
+**Vaulta** é uma aplicação web de **controle financeiro pessoal** que permite registrar, organizar e analisar receitas e despesas.
 
 O objetivo do projeto é fornecer uma ferramenta eficiente para gerenciamento financeiro enquanto aplica boas práticas modernas de engenharia de software.
 
@@ -8,7 +8,7 @@ O objetivo do projeto é fornecer uma ferramenta eficiente para gerenciamento fi
 
 # Objetivo do Projeto
 
-O Financy permite que usuários:
+O Vaulta permite que usuários:
 
 * registrem receitas e despesas
 * acompanhem saldo financeiro
@@ -190,7 +190,7 @@ Camada externa contendo tecnologias e infraestrutura:
 Exemplo de organização baseada em Clean Architecture:
 
 ```
-financy/
+Vaulta/
 
 backend/
     domain/
@@ -257,7 +257,7 @@ Outros
 
 # Objetivo Educacional
 
-O projeto Financy também tem como objetivo servir como prática em:
+O projeto Vaulta também tem como objetivo servir como prática em:
 
 * Clean Architecture
 * desenvolvimento full stack
@@ -271,3 +271,4 @@ O projeto Financy também tem como objetivo servir como prática em:
 
 Projeto desenvolvido para fins educacionais e de estudo.
 Pode ser adaptado, modificado e expandido conforme necessário.
+
