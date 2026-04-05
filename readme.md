@@ -1,8 +1,9 @@
 # Vaulta
 
 **Vaulta** é uma aplicação web de **controle financeiro pessoal** que permite registrar, organizar e analisar receitas e despesas.
+O sistema foi projetado utilizando **Clean Architecture**, garantindo separação clara entre regras de negócio, infraestrutura e interface.
 
-O objetivo do projeto é fornecer uma ferramenta eficiente para gerenciamento financeiro enquanto aplica boas práticas modernas de engenharia de software.
+Este documento descreve os **requisitos, arquitetura e stack tecnológica do projeto**.
 
 ---
 
@@ -20,7 +21,121 @@ Além disso, o projeto também serve como estudo de:
 
 * arquitetura de software
 * desenvolvimento full stack
-* organização de sistemas escaláveis
+* APIs REST modernas
+* modelagem de banco de dados
+* boas práticas de engenharia de software
+
+---
+
+# Stack Tecnológica
+
+## Frontend
+
+* React
+* JavaScript
+* HTML
+* CSS
+
+---
+
+## Backend
+
+O backend será desenvolvido com **Java e Spring Boot**, utilizando ferramentas modernas do ecossistema Spring.
+
+Principais tecnologias:
+
+* Spring Boot
+* Spring Security
+* JWT (JSON Web Token)
+* Spring Data JPA
+* Hibernate
+* MapStruct
+* Flyway
+* Swagger / OpenAPI
+
+---
+
+## Banco de Dados
+
+* PostgreSQL
+
+---
+
+## Testes
+
+* JUnit
+* Mockito
+
+---
+
+## Build e Gerenciamento de Dependências
+
+* Maven
+
+---
+
+# Arquitetura
+
+O projeto utiliza **Clean Architecture**, separando responsabilidades em camadas independentes.
+
+Estrutura conceitual:
+
+```
+Entities
+   ↓
+Use Cases
+   ↓
+Interface Adapters
+   ↓
+Frameworks & Drivers
+```
+
+Descrição das camadas:
+
+**Entities**
+
+Contém as entidades centrais do domínio financeiro:
+
+* User
+* Account
+* Transaction
+* Category
+* Goal
+
+---
+
+**Use Cases**
+
+Contém as regras de negócio da aplicação.
+
+Exemplos:
+
+* criar transação
+* calcular saldo
+* gerar relatório
+* transferir entre contas
+
+---
+
+**Interface Adapters**
+
+Responsável por conectar o domínio com o mundo externo:
+
+* controllers
+* DTOs
+* mappers
+* repositories
+
+---
+
+**Frameworks & Drivers**
+
+Camada externa contendo tecnologias e infraestrutura:
+
+* Spring Boot
+* banco de dados PostgreSQL
+* autenticação JWT
+* API REST
 
 ---
 
@@ -28,11 +143,19 @@ Além disso, o projeto também serve como estudo de:
 
 ## Usuários
 
+O sistema deve permitir:
+
 * cadastro de usuário
 * autenticação (login/logout)
 * edição de perfil
 
+---
+
 ## Transações
+
+Permite registrar movimentações financeiras.
+
+Funcionalidades:
 
 * registrar receitas
 * registrar despesas
@@ -121,95 +244,31 @@ O sistema permite gerar relatórios como:
 
 ---
 
-# Arquitetura
-
-O projeto utiliza **Clean Architecture**, separando responsabilidades em camadas independentes.
-
-Estrutura conceitual:
-
-```
-Entities
-   ↓
-Use Cases
-   ↓
-Interface Adapters
-   ↓
-Frameworks & Drivers
-```
-
-Descrição das camadas:
-
-**Entities**
-
-Contém as entidades centrais do domínio financeiro:
-
-* User
-* Account
-* Transaction
-* Category
-* Goal
-
----
-
-**Use Cases**
-
-Contém as regras de negócio da aplicação.
-
-Exemplos:
-
-* criar transação
-* calcular saldo
-* gerar relatório
-* transferir entre contas
-
----
-
-**Interface Adapters**
-
-Responsável por conectar o domínio com o mundo externo:
-
-* controllers
-* serializers
-* repositories
-* DTOs
-
----
-
-**Frameworks & Drivers**
-
-Camada externa contendo tecnologias e infraestrutura:
-
-* API backend
-* banco de dados
-* interface web
-
----
-
 # Estrutura do Projeto
 
 Exemplo de organização baseada em Clean Architecture:
 
 ```
-Vaulta/
+vaulta/
 
 backend/
-    domain/
-        entities/
-        value_objects/
+    src/main/java/
+        domain/
+            entities/
+            repositories/
 
-    usecases/
-        transactions/
-        accounts/
-        reports/
+        application/
+            usecases/
+            services/
 
-    adapters/
-        controllers/
-        repositories/
-        serializers/
+        interfaces/
+            controllers/
+            dtos/
+            mappers/
 
-    infrastructure/
-        django/
-        database/
+        infrastructure/
+            persistence/
+            config/
 
 frontend/
     src/
@@ -221,25 +280,39 @@ frontend/
 
 ---
 
-# Tecnologias Utilizadas
+# Segurança
 
-Frontend
+A autenticação do sistema será baseada em **JWT (JSON Web Token)**.
 
-* React
+Fluxo de autenticação:
 
-Backend
+1. Usuário realiza login
+2. Backend valida credenciais
+3. Um token JWT é gerado
+4. O frontend envia o token em cada requisição
+5. O backend valida o token usando Spring Security
 
-* Django
-* Django REST Framework
+---
 
-Banco de Dados
+# Documentação da API
 
-* PostgreSQL
+A API será documentada automaticamente utilizando **Swagger / OpenAPI**.
 
-Outros
+Isso permitirá:
 
-* REST API
-* JSON
+* visualizar endpoints
+* testar requisições
+* facilitar integração com o frontend
+
+---
+
+# Controle de Versão do Banco
+
+O versionamento do banco será feito com **Flyway**, permitindo:
+
+* migrações controladas
+* histórico de alterações do banco
+* sincronização entre ambientes de desenvolvimento
 
 ---
 
@@ -263,7 +336,7 @@ O projeto Vaulta também tem como objetivo servir como prática em:
 * desenvolvimento full stack
 * modelagem de banco de dados
 * APIs REST
-* organização de sistemas escaláveis
+* sistemas escaláveis
 
 ---
 
@@ -271,4 +344,3 @@ O projeto Vaulta também tem como objetivo servir como prática em:
 
 Projeto desenvolvido para fins educacionais e de estudo.
 Pode ser adaptado, modificado e expandido conforme necessário.
-
