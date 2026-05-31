@@ -1,346 +1,439 @@
-# Vaulta
+# 🏦 Vaulta
 
-**Vaulta** é uma aplicação web de **controle financeiro pessoal** que permite registrar, organizar e analisar receitas e despesas.
-O sistema foi projetado utilizando **Clean Architecture**, garantindo separação clara entre regras de negócio, infraestrutura e interface.
+<div align="center">
 
-Este documento descreve os **requisitos, arquitetura e stack tecnológica do projeto**.
+### Controle financeiro pessoal moderno, simples e eficiente.
 
----
+Gerencie receitas, despesas, contas e categorias em uma única plataforma.
 
-# Objetivo do Projeto
-
-O Vaulta permite que usuários:
-
-* registrem receitas e despesas
-* acompanhem saldo financeiro
-* organizem gastos por categorias
-* visualizem relatórios financeiros
-* tenham maior controle sobre seu orçamento pessoal
-
-Além disso, o projeto também serve como estudo de:
-
-* arquitetura de software
-* desenvolvimento full stack
-* APIs REST modernas
-* modelagem de banco de dados
-* boas práticas de engenharia de software
+</div>
 
 ---
 
-# Stack Tecnológica
+## 📖 Sobre o Projeto
+
+O **Vaulta** é uma aplicação web de controle financeiro pessoal desenvolvida para auxiliar usuários no gerenciamento de suas finanças de forma simples, organizada e intuitiva.
+
+O sistema permite registrar receitas e despesas, organizar movimentações por categorias, acompanhar saldos de contas e visualizar relatórios financeiros através de dashboards e gráficos.
+
+Além de seu propósito funcional, o projeto também serve como estudo prático de:
+
+- Desenvolvimento Full Stack
+- APIs REST
+- Arquitetura modular
+- Banco de dados relacionais
+- Boas práticas de desenvolvimento
+- Deploy de aplicações web
+
+---
+
+# 🚀 Tecnologias Utilizadas
 
 ## Frontend
 
-* React
-* JavaScript
-* HTML
-* CSS
-
----
+- React
+- Vite
+- React Router DOM
+- Axios
+- Bootstrap
+- React Bootstrap
+- React Icons
 
 ## Backend
 
-O backend será desenvolvido com **Java e Spring Boot**, utilizando ferramentas modernas do ecossistema Spring.
-
-Principais tecnologias:
-
-* Spring Boot
-* Spring Security
-* JWT (JSON Web Token)
-* Spring Data JPA
-* Hibernate
-* MapStruct
-* Flyway
-* Swagger / OpenAPI
-
----
+- Django
+- Django REST Framework
+- JWT Authentication
+- PostgreSQL
 
 ## Banco de Dados
 
-* PostgreSQL
+- PostgreSQL
+
+## Ferramentas
+
+- Git
+- GitHub
+- VS Code
 
 ---
 
-## Testes
+# 🏗 Arquitetura do Sistema
 
-* JUnit
-* Mockito
+O projeto utiliza arquitetura modular baseada em aplicações independentes do Django.
 
----
-
-## Build e Gerenciamento de Dependências
-
-* Maven
-
----
-
-# Arquitetura
-
-O projeto utiliza **Clean Architecture**, separando responsabilidades em camadas independentes.
-
-Estrutura conceitual:
-
-```
-Entities
-   ↓
-Use Cases
-   ↓
-Interface Adapters
-   ↓
-Frameworks & Drivers
+```text
+Frontend (React)
+        │
+        ▼
+API REST (Django REST Framework)
+        │
+        ▼
+PostgreSQL
 ```
 
-Descrição das camadas:
+---
 
-**Entities**
+# 📂 Estrutura do Projeto
 
-Contém as entidades centrais do domínio financeiro:
+```text
+VAULTA/
 
-* User
-* Account
-* Transaction
-* Category
-* Goal
+├── backend/
+│
+│   ├── apps/
+│   │   ├── users/
+│   │   ├── accounts/
+│   │   ├── categories/
+│   │   ├── transactions/
+│   │   └── reports/
+│   │
+│   ├── core/
+│   │
+│   ├── media/
+│   ├── static/
+│   ├── tests/
+│   │
+│   ├── .env
+│   ├── manage.py
+│   └── requirements.txt
+│
+├── frontend/
+│
+│   ├── public/
+│   ├── src/
+│   │
+│   ├── .env
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
+│
+├── docs/
+│
+├── .gitignore
+└── README.md
+```
 
 ---
 
-**Use Cases**
+# 🎯 Funcionalidades da Versão 1.0
 
-Contém as regras de negócio da aplicação.
+## 👤 Usuários
+
+- Cadastro de usuários
+- Login
+- Logout
+- Atualização de perfil
+- Alteração de senha
+- Autenticação JWT
+
+---
+
+## 💳 Contas Financeiras
+
+Cadastro e gerenciamento de contas financeiras.
 
 Exemplos:
 
-* criar transação
-* calcular saldo
-* gerar relatório
-* transferir entre contas
-
----
-
-**Interface Adapters**
-
-Responsável por conectar o domínio com o mundo externo:
-
-* controllers
-* DTOs
-* mappers
-* repositories
-
----
-
-**Frameworks & Drivers**
-
-Camada externa contendo tecnologias e infraestrutura:
-
-* Spring Boot
-* banco de dados PostgreSQL
-* autenticação JWT
-* API REST
-
----
-
-# Funcionalidades
-
-## Usuários
-
-O sistema deve permitir:
-
-* cadastro de usuário
-* autenticação (login/logout)
-* edição de perfil
-
----
-
-## Transações
-
-Permite registrar movimentações financeiras.
+- Carteira
+- Conta Corrente
+- Conta Digital
+- Poupança
 
 Funcionalidades:
 
-* registrar receitas
-* registrar despesas
-* editar transações
-* excluir transações
-* listar histórico financeiro
-
-Campos principais:
-
-* descrição
-* valor
-* tipo (receita ou despesa)
-* categoria
-* conta
-* data
-* observação
+- Criar conta
+- Editar conta
+- Excluir conta
+- Visualizar saldo
 
 ---
 
-## Categorias
+## 🏷 Categorias
 
-Permitem organizar receitas e despesas.
+Organização das movimentações financeiras.
 
 Exemplos:
 
-Despesas
+### Receitas
 
-* alimentação
-* transporte
-* moradia
-* lazer
+- Salário
+- Freelance
+- Investimentos
 
-Receitas
+### Despesas
 
-* salário
-* freelances
-* investimentos
+- Alimentação
+- Transporte
+- Moradia
+- Saúde
+- Lazer
 
 Funcionalidades:
 
-* criar categoria
-* editar categoria
-* excluir categoria
-* listar categorias
+- Criar categoria
+- Editar categoria
+- Excluir categoria
+- Listar categorias
 
 ---
 
-## Contas Financeiras
+## 💸 Transações
 
-Representam onde o dinheiro está armazenado.
+Registro completo das movimentações financeiras.
 
-Exemplos:
+Campos:
 
-* carteira
-* conta bancária
-* poupança
-* cartão
+- Descrição
+- Valor
+- Tipo
+- Categoria
+- Conta
+- Data
+- Observação
 
-Funções:
+Funcionalidades:
 
-* cadastrar conta
-* editar conta
-* visualizar saldo
-
----
-
-## Dashboard
-
-Tela principal do sistema exibindo:
-
-* saldo atual
-* receitas do mês
-* despesas do mês
-* últimas transações
-* gráficos financeiros
+- Registrar receita
+- Registrar despesa
+- Editar transação
+- Excluir transação
+- Filtrar transações
 
 ---
 
-## Relatórios
+## 📊 Dashboard
 
-O sistema permite gerar relatórios como:
+Visão geral das finanças.
 
-* relatório mensal
-* relatório por categoria
-* relatório por período
+Indicadores:
+
+- Saldo total
+- Receitas do mês
+- Despesas do mês
+- Resultado mensal
+- Últimas transações
+- Gastos por categoria
+- Evolução financeira
 
 ---
 
-# Estrutura do Projeto
+## 📈 Relatórios
 
-Exemplo de organização baseada em Clean Architecture:
+Relatórios financeiros detalhados.
 
-```
-vaulta/
+Tipos:
 
-backend/
-    src/main/java/
-        domain/
-            entities/
-            repositories/
+- Relatório mensal
+- Relatório por categoria
+- Relatório por período
 
-        application/
-            usecases/
-            services/
+---
 
-        interfaces/
-            controllers/
-            dtos/
-            mappers/
+# 🗄 Estrutura Inicial do Banco de Dados
 
-        infrastructure/
-            persistence/
-            config/
+## Users
 
-frontend/
-    src/
-        components/
-        pages/
-        services/
-        hooks/
+```text
+id
+name
+email
+password
+created_at
 ```
 
----
+## Accounts
 
-# Segurança
+```text
+id
+user_id
+name
+type
+initial_balance
+created_at
+```
 
-A autenticação do sistema será baseada em **JWT (JSON Web Token)**.
+## Categories
 
-Fluxo de autenticação:
+```text
+id
+user_id
+name
+type
+```
 
-1. Usuário realiza login
-2. Backend valida credenciais
-3. Um token JWT é gerado
-4. O frontend envia o token em cada requisição
-5. O backend valida o token usando Spring Security
+## Transactions
 
----
-
-# Documentação da API
-
-A API será documentada automaticamente utilizando **Swagger / OpenAPI**.
-
-Isso permitirá:
-
-* visualizar endpoints
-* testar requisições
-* facilitar integração com o frontend
-
----
-
-# Controle de Versão do Banco
-
-O versionamento do banco será feito com **Flyway**, permitindo:
-
-* migrações controladas
-* histórico de alterações do banco
-* sincronização entre ambientes de desenvolvimento
-
----
-
-# Possíveis Melhorias Futuras
-
-* metas financeiras
-* planejamento de orçamento mensal
-* controle de cartão de crédito
-* importação de extratos bancários
-* exportação de relatórios (CSV / PDF)
-* notificações financeiras
-* aplicativo mobile
+```text
+id
+user_id
+account_id
+category_id
+type
+amount
+description
+date
+notes
+created_at
+```
 
 ---
 
-# Objetivo Educacional
+# ⚙️ Configuração do Ambiente
 
-O projeto Vaulta também tem como objetivo servir como prática em:
+## Backend
 
-* Clean Architecture
-* desenvolvimento full stack
-* modelagem de banco de dados
-* APIs REST
-* sistemas escaláveis
+Criar ambiente virtual:
+
+```bash
+python -m venv .venv
+```
+
+Ativar ambiente:
+
+Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Instalar dependências:
+
+```bash
+pip install -r requirements.txt
+```
+
+Executar migrações:
+
+```bash
+python manage.py migrate
+```
+
+Executar servidor:
+
+```bash
+python manage.py runserver
+```
 
 ---
 
-# Licença
+## Frontend
 
-Projeto desenvolvido para fins educacionais e de estudo.
-Pode ser adaptado, modificado e expandido conforme necessário.
+Instalar dependências:
+
+```bash
+npm install
+```
+
+Executar aplicação:
+
+```bash
+npm run dev
+```
+
+---
+
+# 🔐 Variáveis de Ambiente
+
+## Backend (.env)
+
+```env
+SECRET_KEY=
+DEBUG=True
+
+DB_NAME=
+DB_USER=
+DB_PASSWORD=
+DB_HOST=
+DB_PORT=
+```
+
+---
+
+## Frontend (.env)
+
+```env
+VITE_API_URL=http://localhost:8000/api
+```
+
+---
+
+# 🛣 Roadmap
+
+## Versão 1.0
+
+- [x] Planejamento do projeto
+- [ ] Autenticação JWT
+- [ ] Contas financeiras
+- [ ] Categorias
+- [ ] Transações
+- [ ] Dashboard
+- [ ] Relatórios
+- [ ] Deploy
+
+---
+
+## Versão 1.1
+
+- [ ] Metas financeiras
+- [ ] Exportação CSV
+
+---
+
+## Versão 1.2
+
+- [ ] Exportação PDF
+- [ ] Tema escuro
+
+---
+
+## Versão 2.0
+
+- [ ] Cartões de crédito
+- [ ] Parcelamentos
+- [ ] Orçamentos mensais
+
+---
+
+## Versão 3.0
+
+- [ ] Integração Open Finance
+- [ ] Sincronização bancária automática
+
+---
+
+# 📚 Objetivos de Aprendizado
+
+O Vaulta também tem como objetivo aprofundar conhecimentos em:
+
+- React
+- Django REST Framework
+- PostgreSQL
+- APIs REST
+- Arquitetura de Software
+- Controle de Versionamento
+- Deploy de Aplicações
+
+---
+
+# 📄 Licença
+
+Este projeto está sendo desenvolvido para fins de estudo, aprendizado e evolução profissional.
+
+Sinta-se livre para utilizar a estrutura como referência em projetos próprios.
+
+---
+
+<div align="center">
+
+### Vaulta © 2026
+
+Controle financeiro inteligente.
+
+</div>
